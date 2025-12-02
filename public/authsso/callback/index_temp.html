@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSO Callback Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <img class="aristomate_logo" src="https://aristomate.gr/assets/logo/Logo_full.png" alt="Aristomate logo"/>
+    <a href="myapp://applink.aristomate.gr">link text</a>
+    <h1>SSO Callback Page</h1>
+    <button onclick = "redirect()">Click to Redirect to localhost</button>
+    <br>
+    <button onclick = "redirect_preview()">Click to Redirect to preview localhost</button>
+    <p id="result"></p>
+    <script>
+
+        const getHref = () => {
+            const IS_IPHONE = (navigator.userAgent.match(/iPhone/i) != null) || (navigator.userAgent.match(/iPod/i) != null);
+            
+            if (IS_IPHONE) {
+                const newURL = "myapp://applink.aristomate.gr";
+                const state = document.location.href.split("#")[1];
+                const href = `${newURL}#${state}`;
+
+                //redirect to the new URL
+                window.location.href = href;
+                
+            }
+        };
+
+        getHref();
+
+        function redirect () {
+         setTimeout(myURL, 1000);
+         var result = document.getElementById("result");
+         result.innerHTML = "<b> The page will redirect in 1 second";
+      }
+
+        function redirect_preview () {
+             setTimeout(myURL_preview, 1000);
+             var result = document.getElementById("result");
+             result.innerHTML = "<b> The page will redirect in 1 second";
+        }
+
+      function myURL() {
+        const delimited = "#"
+         const state = document.location.href.split(delimited)[1]
+         document.location.href = `http://localhost:5173/login${delimited + state}`;
+      }
+
+        function myURL_preview() {
+            const delimited = "#"
+             const state = document.location.href.split(delimited)[1]
+             document.location.href = `http://localhost:4173/login${delimited + state}`;
+        }
+    </script>
+</body>
+
+<style>
+    body {
+        font-family: "Roboto", sans-serif;
+        display: flex;
+        flex-direction: column;
+    }
+</style>
+</html>
