@@ -104,7 +104,11 @@
         let autoRedirectURL = PREVIEWURL;
         try {
             const stateObject = state_b64 ? JSON.parse(atob(decodeURIComponent(state_b64))) : undefined;
-            autoRedirectURL = (stateObject.production === false) ? DEVURL : PREVIEWURL;
+            if (stateObject.production && stateObject.ios) {
+                autoRedirectURL = "app.aristomate.gr://authsso/callback";
+            } else {
+                autoRedirectURL = (stateObject.production === false) ? DEVURL : PREVIEWURL;
+            }
         } catch (error) {
             console.error("Failed to parse state parameter:", error);
         }
@@ -120,21 +124,14 @@
         function autoRedirectToPreviewLogin() {
             const state = window.location.search; 
             
-            // Check if we are *not* on an iPhone/iPod, as getHref() handles them.
-            const IS_IPHONE = false && (navigator.userAgent.match(/iPhone/i) != null) || (navigator.userAgent.match(/iPod/i) != null);
-            
-            if (!IS_IPHONE) {
-                console.log("Desktop user detected, preparing auto-redirect to preview...");
-                if (state) {
-                    // Redirect to the production preview site with the hash
-                    window.location.href = `${autoRedirectURL}${state}`;
-                } else {
-                    // Fallback if no hash is present
-                    console.warn("No hash found for auto-redirect, redirecting without state.");
-                    window.location.href = `${autoRedirectURL}`;
-                }
+            console.log("Desktop user detected, preparing auto-redirect to preview...");
+            if (state) {
+                // Redirect to the production preview site with the hash
+                window.location.href = `${autoRedirectURL}${state}`;
             } else {
-                console.log("Mobile (iPhone/iPod) user detected, auto-redirect skipped (handled by getHref()).");
+                // Fallback if no hash is present
+                console.warn("No hash found for auto-redirect, redirecting without state.");
+                window.location.href = `${autoRedirectURL}`;
             }
         }
 

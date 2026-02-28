@@ -4,7 +4,7 @@ const cors = require('cors');
 
 const app = express();
 app.use(cors());
-
+app.options('*', cors()) // include before other routes
 const port = 8000; // You can change this to any port you prefer
 
 // Middleware
